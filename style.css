@@ -1,0 +1,34 @@
+/* Fullscreen loader hidden by default */
+.global-loader {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.7); /* Semi-transparent background */
+  z-index: 9999; /* On top of everything */
+  justify-content: center;
+  align-items: center;
+}
+
+/* Show loader only when body has is-loading class */
+body.is-loading .global-loader {
+  display: flex;
+}
+
+/* Simple CSS spinner */
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  /* border-top: 5px solid #3498db; */
+  border-top: 5px solid #000000;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
