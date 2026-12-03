@@ -1,7 +1,7 @@
 {
   "name": "black-loader",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A loading screen component for web applications that blocks UI interactions during async operations.",
   "main": "dist/black-loader.cjs.js",
   "module": "dist/black-loader.esm.js",
