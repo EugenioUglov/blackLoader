@@ -11,9 +11,35 @@
       }
     }
     </script>
+
 </head>
 <body>
-    <div id="blackLoader"></div>
+    <h2>BlackLoader — загрузчик на конкретном элементе</h2>
+    <p>Загрузчик отображается только внутри элемента <code>#blackLoader</code>.</p>
+    <div id="btn-wrapper" style="display: inline-block;">
+    <button id="btn">Загрузить</button>
+  </div>
+
+    <div id="blackLoader">
+      <p>Этот контент будет прикрыт загрузчиком.</p>
+    </div>
+    <style>
+      #blackLoader {
+        width: 320px;
+        height: 200px;
+        border: 3px solid #000;
+        margin: 40px auto;
+        padding: 16px;
+        background: #fafafa;
+        font-family: system-ui, sans-serif;
+        text-align: center;
+      }
+      #blackLoader button {
+        padding: 8px 16px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+    </style>
     <script type="module" src="./main.js"></script>
 </body>
 </html>

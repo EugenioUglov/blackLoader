@@ -1,31 +1,40 @@
-/* Fullscreen loader hidden by default */
+/* Element-scoped loader hidden by default.
+   Stretched to exactly the size of the target element (never larger). */
 .global-loader {
   display: none;
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
+  right: 0;
+  bottom: 0;
   background: rgba(255, 255, 255, 0.7); /* Semi-transparent background */
   z-index: 9999; /* On top of everything */
   justify-content: center;
   align-items: center;
+  box-sizing: border-box;
 }
 
-/* Show loader only when body has is-loading class */
-body.is-loading .global-loader {
+/* Show loader when the target element has the is-loading class */
+.is-loading .global-loader {
   display: flex;
 }
 
-/* Simple CSS spinner */
+/* Simple CSS spinner.
+   Always a square (width === height).
+   Size matches the target element height, but never exceeds 50px. */
 .spinner {
-  width: 50px;
-  height: 50px;
+  height: 70%;
+  width: auto;
+  max-height: 50px;
+  max-width: 50px;
+  aspect-ratio: 1 / 1;
   border: 5px solid #f3f3f3;
   /* border-top: 5px solid #3498db; */
   border-top: 5px solid #000000;
   border-radius: 50%;
   animation: spin 1s linear infinite;
+  box-sizing: border-box;
+  outline: rgba(0, 0, 0, 0.359) 1px solid;
 }
 
 @keyframes spin {

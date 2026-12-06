@@ -12,6 +12,28 @@ npm install black-loader
 
 ### As an ES module
 
+#### Passing a DOM element directly (recommended)
+```javascript
+import BlackLoaderBootstrapper from 'black-loader';
+
+(async () => {
+  const domElem = document.getElementById('blackLoader');
+
+  const controller = await BlackLoaderBootstrapper.create({
+    domElement: domElem, // loader will appear exactly on this element
+  });
+
+  // Show the loader on that element
+  controller.startLoading();
+
+  // Hide the loader after an async operation completes
+  setTimeout(() => {
+    controller.stopLoading();
+  }, 3000);
+})();
+```
+
+#### Passing targetId (alternative)
 ```javascript
 import BlackLoaderBootstrapper from 'black-loader';
 
@@ -20,13 +42,8 @@ import BlackLoaderBootstrapper from 'black-loader';
     targetId: 'blackLoader',
   });
 
-  // Show the loader
   controller.startLoading();
-
-  // Hide the loader after an async operation completes
-  setTimeout(() => {
-    controller.stopLoading();
-  }, 3000);
+  setTimeout(() => controller.stopLoading(), 3000);
 })();
 ```
 
@@ -62,15 +79,18 @@ const BlackLoaderBootstrapper = require('black-loader').default;
 
 ## API
 
-### BlackLoaderBootstrapper.create({ targetId })
+### BlackLoaderBootstrapper.create({ domElement } | { targetId })
 
 Initializes the loader component. Internally uses [project-asset-loader](https://www.npmjs.com/package/project-asset-loader) to load CSS and HTML assets.
+
+The loader HTML is injected into the target element and the loading overlay is displayed **exactly on that element** (it covers the target element).
 
 **Parameters:**
 
 | Name | Type | Description |
 |------|------|-------------|
-| `targetId` | `string` | The ID of the DOM element where the loader HTML template will be injected. |
+| `domElement` | `HTMLElement` | The DOM element where the loader HTML is injected and on which the loader overlay is shown. |
+| `targetId` | `string` | The ID of the DOM element where the loader HTML is injected and on which the loader overlay is shown. Used only if `domElement` is not provided. |
 
 **Returns:**
 
